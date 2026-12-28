@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -23,11 +23,6 @@ jobs:
         with:
           node-version: 22
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - uses: actions/cache@v4
-        with:
-          path: .cache
-          key: videos-${{ github.run_id }}
-          restore-keys: videos-
       - run: node build.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
